@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pl">
+
+<head>
+  <title>Projekt Techniki Internetowe</title>
+  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div style="padding-left: 20px;">
+            <a href="index.html">Strona Główna</a>
+            <a href="info.html">Informacje Ogólne</a>
+            <a href="simulation.html">Symulacja</a>
+        </div>
+
+        <div id="leftDiv" style="padding-right: 20px;"></div>
+    </nav>
+
+    <div class="myCenter">
+
+        <div class="window" style="max-width: 70%; min-width: 600px;">
+            <article style="text-align: justify;">
+                <h2 style="text-align: center;">Prawo Snella</h2><br>
+                Prawo odbicia i prawo załamania światła, znane również jako prawo Snella, to fundamentalne zasady optyki opisujące
+                zachowanie promieni świetlnych na granicy dwóch ośrodków o różnych współczynnikach załamania. Prawo odbicia mówi,
+                że kąt padania promienia świetlnego jest równy kątowi odbicia, a obie te wartości są mierzone względem normalnej,
+                czyli prostopadłej do powierzchni granicy. Prawo załamania, opisane równaniem: <br><br>
+                <div style="text-align: center; font-weight: bold;">
+                    n1 * sin(theta1) = n2 * sin(theta2), <br><br>
+                </div>
+                określa, jak promień świetlny zmienia kierunek, przechodząc między ośrodkami o różnych współczynnikach załamania n1 i n2.
+                Zjawiska te odgrywają kluczową rolę w takich technologiach jak soczewki, pryzmaty, światłowody czy instrumenty optyczne.
+                Szczególnie interesujące jest zjawisko całkowitego wewnętrznego odbicia, które występuje, gdy światło przechodzi
+                z ośrodka o wyższym współczynniku załamania do ośrodka o niższym pod kątem większym od kąta granicznego,
+                uniemożliwiając załamanie i powodując odbicie całkowite. Poznanie tych praw pomaga w zrozumieniu,
+                jak światło zachowuje się w naturze i w zastosowaniach technologicznych.
+            </article>
+
+            <div style="padding: 50px;">
+                <video muted controls>
+                    <source src="media/vid.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div style="text-align: center;">
+                    Source: <a href="https://www.youtube.com/watch?v=el7podVdM4I">Odbicie i załamanie światła - Jakub Sadurski</a>
+                </div>
+            </div>
+
+            
+            <br>
+            <button type="button" onclick="window.location.href='simulation.html';">Przejdź do symulacji</button>
+        </div>
+    </div>
+
+    <footer>Autor: Kinga Murawska</footer>
+
+    <script src="functions.js"></script>
+    <script>
+        //Załadowanie strony
+        window.onload = function() {
+            const accessToken = localStorage.getItem('accessToken');
+            const div = document.getElementById("leftDiv");
+
+            if (accessToken) {
+                div.innerHTML = '<a href="profile.html">Profil Użytkownika</a>';
+            } else {
+                div.innerHTML = '<a href="register.html">Zarejestruj</a>';
+                div.innerHTML += '<a href="login.html">Zaloguj</a>';
+            }
+        };
+    </script>
+
+</body>
+</html>

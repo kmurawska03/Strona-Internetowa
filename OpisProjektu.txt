@@ -1,0 +1,39 @@
+Projekt "Optyka w Praktyce: Symulacja Odbicia i Załamania Światła" to aplikacja
+o zjawiskach optycznych, takich jak prawo odbicia i prawo załamania światła.
+
+Użytkownicy mogą korzystać z symulacji przechodzenia promieni świetlnych przez różne ośrodki optyczne,
+dostosowując parametry kąta padania oraz współczynników załamania.
+Projekt obsługuje rejestrację i logowanie użytkowników, pozwalający na zapis i wczytywanie danych symulacji.
+Symulacja jest dostępna niezależnie od stanu zalogowania.
+
+Strona jest zbudowana w HTML5 z zewnętrznym arkuszem CSS do stylizacji oraz JavaScript do
+wykonywania funkcji animacji oraz zarządzania stanem użytkownika przy pomocy AJAX.
+Serwer używa tokenów JWT oraz localstorage do autoryzacji użytkownika.
+
+Struktura projektu:
+Projekt ->
+    - database ->
+        baza.db         # baza danych w języku sqlite
+        baza.sql        # sql wykorzystany do utworzenia bazy
+
+    - media ->
+        backgroung.jpg  # obraz tła
+        vid.mp4         # wideo załączone na stronie info.html
+
+    - node_modules      # folder zainstalowanych modułów
+
+    index.html          # strona główna
+    info.html           # informacje ogólne
+    simulation.html     # animacja
+    login.html          # strona logowania
+    register.html       # strona rejestracji
+    profile.html        # profil użytkownika
+
+    server.js           # serwer działający na porcie 3009 (uruchomienie: node serwer.js)
+    animation.js        # funkcje animacji
+
+    style.css           # plik stylu css 
+
+
+Projekt wykorzystuje relacyjną bazę danych sqlite. Serwer nasłuchuje domyślnie na porcie 3009 po uruchomieniu go w node.
+

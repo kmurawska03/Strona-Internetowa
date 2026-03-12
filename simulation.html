@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pl">
+
+<head>
+  <title>Projekt Techniki Internetowe</title>
+  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div style="padding-left: 20px;">
+            <a href="index.html">Strona Główna</a>
+            <a href="info.html">Informacje Ogólne</a>
+            <a href="simulation.html">Symulacja</a>
+        </div>
+
+        <div id="leftDiv" style="padding-right: 20px;"></div>
+    </nav>
+
+
+    <div class="myCenter">
+        <div class="window">
+            <div class="myHorizontal">
+
+                <div>
+                    Oto symulacja przechodzenia promienia przez ośrodek:<br>
+                    <br>
+                    <canvas id="myCanvas" width="1000" height="600"></canvas><br>
+                    <div id="warning"></div>
+                </div>
+
+                
+                <div class="myVertical">
+                    <form style="padding-left: 40px;">
+                        <table>
+                            <tr>
+                                <th colspan="2">Parametry:</th>
+                            </tr>
+                            <tr>
+                                <td>Kąt padania:</td>
+                                <td><input id="katPadania" type="number" value="45" min="1" max="89" oninput="clipValue(this)" style="width: 60px"></td>
+                            </tr>
+                            <tr>
+                                <td>Współczynnik załamania n1:</td>
+                                <td><input id="n1" type="number" value="1.00" min="1" max="3" step="0.01" oninput="clipValue(this)" style="width: 60px"></td>
+                            </tr>
+                            <tr>
+                                <td>Współczynnik załamania n2:</td>
+                                <td><input id="n2" type="number" value="1.00" min="1" max="3" step="0.01" oninput="clipValue(this)" style="width: 60px"></td>
+                            </tr>
+                            <tr style="height: 100px"><td colspan="2"></td></tr>
+                            <tr>
+                                <td colspan="2" style="text-align: center;">
+                                    <button type="button" id="startAnimationButton">Animuj</button>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table id="logged" style="padding-left: 20px;">
+                            <tr><td></td><td></td></tr>
+                            <tr style="height: 100px">
+                                <th colspan="2"></th>
+                            </tr>
+                            <tr>
+                                <td colspan="2" style="text-align: center;">
+                                    <button type="button" onclick=_loadParams()>Wczytaj parametry</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" style="text-align: center;">
+                                    <button type="button" onclick=_saveParams()>Zapisz parametry</button>
+                                </td>
+                            </tr>
+                        </table>
+
+                    </form>
+                </div>
+
+
+            </div>
+        </div> 
+    </div>
+
+    <footer>Autor: Kinga Murawska</footer>
+
+    <script src="animation.js"></script>
+    <script src="functions.js"></script>
+    <script>
+        //Załadowanie strony
+        window.onload = function() {
+            const accessToken = localStorage.getItem('accessToken');
+            const angle = localStorage.getItem('angle');
+            const n1 = localStorage.getItem('n1');
+            const n2 = localStorage.getItem('n2');
+
+            const div = document.getElementById("leftDiv");
+            const warning = document.getElementById("warning");
+            const tablelogged = document.getElementById("logged");
+
+            if (accessToken) {
+                div.innerHTML = '<a href="profile.html">Profil Użytkownika</a>';
+                tablelogged.style.display = 'block';
+            } else {
+                div.innerHTML = '<a href="register.html">Zarejestruj</a>';
+                div.innerHTML += '<a href="login.html">Zaloguj</a>';
+                warning.innerHTML = '(UWAGA! UŻYTKOWNIK NIEZALOGOWANY. WSZELKIE ZMIANY POZOSTANĄ NIEZAPISANE)';
+                tablelogged.style.display = 'none';
+            }
+
+            if (angle) document.getElementById("katPadania").value = angle;
+            if (n1) document.getElementById("n1").value = n1;
+            if (n2) document.getElementById("n2").value = n2;
+
+            drawAll();
+        };
+    </script>
+
+</body>
+</html>

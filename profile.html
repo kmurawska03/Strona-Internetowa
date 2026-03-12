@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pl">
+
+<head>
+  <title>Projekt Techniki Internetowe</title>
+  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div style="padding-left: 20px;">
+            <a href="index.html">Strona Główna</a>
+            <a href="info.html">Informacje Ogólne</a>
+            <a href="simulation.html">Symulacja</a>
+        </div>
+
+        <div id="leftDiv" style="padding-right: 20px;">
+            <a href="profile.html">Profil Użytkownika</a>
+        </div>
+    </nav>
+
+    <div class="myCenter">
+        <div class="window">
+
+            <table style="table-layout: fixed;">
+                <tr>
+                    <th colspan="2">Dane konta użytkownika:</th>
+                </tr>
+                
+                <tr style="height: 40px"><td colspan="2"></td></tr>
+                <tr>
+                    <td style="width:50%; text-align: center;">Nazwa użytkownika:</td>
+                    <td id="username" style="text-align: center;">...</td>
+                </tr>
+                <tr>
+                    <td style="width:50%; text-align: center;">Email:</td>
+                    <td id="email" style="text-align: center;">...</td>
+                </tr>
+                <tr>
+                    <td style="width:50%; text-align: center;">Hasło:</td>
+                    <td id="pass" style="text-align: center;">...</td>
+                </tr>
+
+                <tr style="height: 40px"><td colspan="2"></td></tr>
+                <tr>
+                    <td colspan="2"><button type="button" onclick=_logout()>Wyloguj</button></td>
+                </tr>
+
+                <tr style="height: 40px">
+                    <th colspan="2"></th>
+                </tr>
+                
+                <tr>
+                    <td colspan="2">
+                        <button type="button" onclick=_deleteUser()>Usun konto</button>
+                    </td>
+                </tr>
+            </table>
+
+        </div> 
+    </div>
+
+    <footer>Autor: Kinga Murawska</footer>
+
+    <script src="animation.js"></script>
+    <script src="functions.js"></script>
+    <script>
+        //Załadowanie strony
+        window.onload = function() {
+            const accessToken = localStorage.getItem('accessToken');
+            if (accessToken) {
+                const xhr = new XMLHttpRequest();
+
+                const _u = document.getElementById("username");
+                const _e = document.getElementById("email");
+                const _p = document.getElementById("pass");
+
+                xhr.open("GET", "http://localhost:3009/user", true);
+                xhr.setRequestHeader('Content-Type', 'application/json');
+                xhr.setRequestHeader('Authorization', `Bearer ${accessToken}`);
+
+                xhr.addEventListener("load", () => {
+                    if (xhr.status === 200) {
+                            const user = JSON.parse(xhr.responseText);
+                            _u.innerHTML = user.username;
+                            _e.innerHTML = user.email;
+                            _p.innerHTML = user.pass;
+                    } else if (xhr.status === 403){
+                        checkAndRefreshToken();
+                    } else {
+                        console.error("Błąd podczas pobierania danych użytkownika:", xhr.status, xhr.responseText);
+                    }
+                });
+
+                xhr.send(null);
+                console.log("Wyslano zapytanie");
+
+            } else {
+                window.location.href = 'index.html';
+            }
+        };
+    </script>
+
+</body>
+</html>

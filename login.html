@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pl">
+
+<head>
+  <title>Projekt Techniki Internetowe</title>
+  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+</head>
+
+<body>
+
+    <div class="myCenter">
+
+        <header>
+            Logowanie
+        </header>
+
+        <div class="window">
+            <form><table>
+                <tr style="height: 40px"><td colspan="2"></td></tr>
+                <tr>
+                    <td>Email:</td>
+                    <td style="text-align: left;"><input id="email" type="text"></td>
+                </tr>
+                <tr>
+                    <td>Hasło:</td>
+                    <td style="text-align: left;"><input id="pass" type="password"></td>
+                </tr>
+                <tr style="height: 40px"><td colspan="2"></td></tr>
+                <tr>
+                    <td colspan="2"><button type="button" onclick=_login()>Zaloguj</button></td>
+                </tr>
+
+                
+                <tr style="height: 40px"><td colspan="2"></td></tr>
+                <tr>
+                    <th colspan="2"></th>
+                </tr>
+                <tr>
+                    <td colspan="2"><button type="button" onclick="window.location.href='index.html';">Powrót</button></td>
+                </tr>
+            </table></form>
+            
+        </div>
+    </div>
+
+    <footer>Autor: Kinga Murawska</footer>
+
+    <script src="functions.js"></script>
+    <script>
+        //Przekierowanie gdy użytkownik jest zalogowany
+        window.onload = function() {
+            const accessToken = localStorage.getItem('accessToken');
+            if (accessToken) window.location.href = 'index.html';
+        };
+    </script>
+
+</body>
+</html>

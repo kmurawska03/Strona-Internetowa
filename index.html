@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pl">
+
+<head>
+  <title>Projekt Techniki Internetowe</title>
+  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+</head>
+
+<body>
+    
+    <div class="myCenter">
+
+        <header>
+            Optyka w Praktyce: <br>
+            Symulacja Odbicia i Załamania Światła
+        </header>
+
+        <div class="window">
+
+            <table>
+                <tr>
+                    <th colspan="2">Akcje bez rejestracji:</th>
+                </tr>
+                <tr style="height: 40px"><td colspan="2"></td></tr>
+                <tr>
+                    <td colspan="2"><button onclick="window.location.href='info.html';">Informacje Ogólne</button></td>
+                </tr>
+                <tr>
+                    <td colspan="2"><button onclick="window.location.href='simulation.html';">Symulacja</button></td>
+                </tr>
+                <tr style="height: 40px"><td colspan="2"></td></tr>
+                <tr>
+                    <th id="loginTytul" colspan="2"></th>
+                </tr>
+                <tr>
+                    <td id="loginButton1"></td>
+                    <td id="loginButton2"></td>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+
+    <footer>Autor: Kinga Murawska</footer>
+
+    <script src="functions.js"></script>
+    <script>
+        //Załadowanie strony
+        window.onload = function() {
+            const accessToken = localStorage.getItem('accessToken');
+            const tytul = document.getElementById("loginTytul");
+            const button1 = document.getElementById("loginButton1");
+            const button2 = document.getElementById("loginButton2");
+
+            if (accessToken) {
+                tytul.innerHTML = 'Witaj!';
+                button1.innerHTML = '<button onclick="window.location.href=\'profile.html\';">Profil Użytkownika</button>';
+                button2.innerHTML = '<button onclick=_logout()>Wyloguj</button>';
+            } else {
+                tytul.innerHTML = 'Rejestracja/Logowanie:';
+                button1.innerHTML = '<button onclick="window.location.href=\'register.html\';">Rejestracja</button>';
+                button2.innerHTML = '<button onclick="window.location.href=\'login.html\';">Logowanie</button>';
+            }
+        };
+    </script>
+
+</body>
+</html>
